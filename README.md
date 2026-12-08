@@ -89,8 +89,23 @@ disposable codespace. Do not point it at anything you care about.
 
 ## After the session
 
-Delete your codespace. A stopped codespace still uses your free storage quota.
+The workshop key stops working after the session. Your agent keeps working
+with another model. First save it in your fork:
 
-- [Run your agent on a local model with LM Studio](workshop/after-the-session/lm-studio.md).
+```bash
+git add my-agent && git commit -m "My coding agent" && git push
+```
+
+Then delete your codespace. A stopped codespace still uses your free storage
+quota. You can create a new codespace on your fork at any time.
+
+Next steps, in [`workshop/after-the-session/`](workshop/after-the-session/README.md):
+
+- [Run your agent on a local model](workshop/after-the-session/local-models.md)
+  with LM Studio or Ollama.
+- [Use cheap cloud models with OpenRouter](workshop/after-the-session/openrouter.md),
+  and compare them on the showdown.
+- [Make your agent a real CLI](workshop/after-the-session/cli.md): a command,
+  readable output, slash commands, streaming.
 - The [bonus tracks](workshop/07-bonus.md): context files, skills, MCP,
   sandboxing, compaction and sub-agents.

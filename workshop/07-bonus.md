@@ -30,4 +30,4 @@ Approve or refuse its commands as it goes. Restart it and use the new tool. Read
 - Streaming: print tokens as they arrive (`"stream": true`).
 - Hooks: run your own code before or after every tool call (logging, blocking, formatting).
 - Persistent memory across sessions: what would you save, and what goes stale?
-- [Run your agent on a local model](./after-the-session/lm-studio.md): same code, different `base_url`.
+- [After the session](./after-the-session/README.md): local models, OpenRouter, and a real CLI.
