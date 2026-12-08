@@ -1,0 +1,41 @@
+# Codex CLI configuration for the workshop.
+# .devcontainer/post-create.sh copies this file to ~/.codex/config.toml, after
+# the Azure provider from .devcontainer/codex-provider.toml. After you change
+# either file, run: bash .devcontainer/post-create.sh
+model = "gpt-6-luna"
+# Medium is enough for tutoring; high made some turns take almost 3 minutes,
+# and the whole room shares one deployment.
+model_reasoning_effort = "medium"
+
+# The codespace is the sandbox: a disposable machine. Codex's own sandbox does
+# not work inside the container, and then Codex asks approval for every
+# command, even "cat". So Codex runs commands directly here.
+sandbox_mode = "danger-full-access"
+
+# Codex is pinned in post-create.sh. Do not offer students an update.
+check_for_update_on_startup = false
+
+# Run Codex inline in the terminal, not full-screen. Full-screen Codex takes
+# over the mouse, and copying from it does not reach the clipboard in a
+# codespace in the browser.
+[tui]
+alternate_screen = "never"
+# No start-up tips: they advertise models that students cannot use here.
+show_tooltips = false
+
+# No shared background server: it keeps the environment of the terminal that
+# first started Codex, so a key pasted or fixed later never reaches it, and
+# Codex reports the key as missing. No self-updates either: the background
+# server updated itself past the version pinned in post-create.sh.
+[features]
+daemon_auto_start = false
+in_app_updates = false
+# The sleep tool makes Codex "wait" for the student inside its own turn: it
+# asks a question, sleeps 30 s, then asks the same question again, and the
+# "Working" timer keeps counting.
+sleep_tool = false
+
+# No subagent tools. Without a sleep tool, Codex called list_agents to wait for
+# the student, with the same result. ([features].multi_agent is deprecated.)
+[agents]
+enabled = false

@@ -1,0 +1,10 @@
+# The Azure provider for Codex. Codex reads model_provider and model_providers
+# only from the user-level config (~/.codex/config.toml): in the project's
+# .codex/config.toml it ignores them and shows a start-up warning to every
+# student. post-create.sh puts this file at the top of the user-level config.
+# Only top-level keys here (no [table] headers), so the keys of
+# .codex/config.toml that follow stay top-level too.
+# The key comes from the AZURE_OPENAI_API_KEY variable, which every terminal
+# loads from .env.
+model_provider = "azure"
+model_providers.azure = { name = "Azure", base_url = "https://aif-aicw-63lqd6juqrudk.openai.azure.com/openai/v1", env_key = "AZURE_OPENAI_API_KEY", wire_api = "responses" }

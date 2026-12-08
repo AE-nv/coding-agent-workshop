@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Sends anonymous feedback to the facilitators, at any moment in the workshop.
+# Your message shows up on the live wall in the facilitators' deck.
+#
+#   ./feedback "exercise 03 went too fast"
+#   ./feedback -e 03 "the trace finally made sense"
+#   ./feedback                      (asks for the message)
+#
+# Options: -e NN  the exercise it is about (00-07, or bonus)
+#          --source codex           used by the $feedback skill
+#
+# No name, no account: only your text, the exercise and the time are sent.
+set -uo pipefail
+
+# Printed by scripts/deploy-feedback.sh in the infra repo.
+# WORKSHOP_FEEDBACK_URL in .env overrides it.
+FEEDBACK_URL="${WORKSHOP_FEEDBACK_URL:-https://func-aicw-fb-63lqd6juqrudk.azurewebsites.net/api/feedback}"
+
+exercise=""
+source="cli"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -e|--exercise) exercise="${2:-}"; shift 2 ;;
+    --source) source="${2:-cli}"; shift 2 ;;
+    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) break ;;
+  esac
+done
+
+text="$*"
+if [ -z "$text" ]; then
+  if [ ! -t 0 ]; then
+    echo 'usage: ./feedback [-e NN] "your message"' >&2
+    exit 2
+  fi
+  read -r -p "Your feedback (one line): " text
+fi
+if [ -z "${text// /}" ]; then
+  echo "Nothing sent: the message is empty." >&2
+  exit 2
+fi
+if [ "${#text}" -gt 500 ]; then
+  echo "Nothing sent: keep it under 500 characters (yours has ${#text})." >&2
+  exit 2
+fi
+case "$FEEDBACK_URL" in
+  *REPLACE-ME*) echo "Nothing sent: the feedback URL is not set yet. Tell a facilitator." >&2; exit 1 ;;
+esac
+
+body="$(jq -n --arg t "$text" --arg e "$exercise" --arg s "$source" '{text: $t, exercise: $e, source: $s}')"
+if response="$(curl -sS --max-time 15 -X POST -H 'Content-Type: application/json' -d "$body" -w '\n%{http_code}' "$FEEDBACK_URL" 2>&1)"; then
+  status="${response##*$'\n'}"
+  if [ "$status" = "201" ]; then
+    echo "Thanks! Your feedback is on the wall."
+    exit 0
+  fi
+  echo "Nothing sent: the server answered HTTP $status: ${response%$'\n'*}" >&2
+else
+  echo "Nothing sent: ${response%$'\n'*}" >&2
+fi
+exit 1

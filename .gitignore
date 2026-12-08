@@ -1,0 +1,19 @@
+# Secrets: the model key lives only here
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Codex session data, if CODEX_HOME points into the repo
+.codex/sessions/
+.codex/log/
+.codex/auth.json
+
+# Showdown run logs
+showdown/.logs/
+break-it/big.log
+.workshop/
+workshop/harness/last-reply.json

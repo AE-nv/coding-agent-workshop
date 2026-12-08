@@ -1,0 +1,36 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "none",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is the secret?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1",
+          "type": "function",
+          "function": { "name": "get_secret", "arguments": "{}" }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1",
+      "content": "TYPE YOUR SECRET HERE"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_secret",
+        "description": "Gets the magical secret value",
+        "parameters": { "type": "object", "properties": {} }
+      }
+    }
+  ]
+}
